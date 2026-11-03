@@ -1,5 +1,9 @@
 # BagWarden
 
+## 1.0.0
+
+- **Out of beta, for the launch of WoW: Forever.** BagWarden is the same as 0.1.0-beta10. It has been checked against the game's newest client, build 1.60.1.70707: the bag frames changed in it, and every part of them BagWarden hooks or reads is still there.
+
 ## 0.1.0-beta10
 
 - **An item a quest in your log asks for is now really kept.** Forever writes an objective as
