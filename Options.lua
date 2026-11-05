@@ -448,9 +448,6 @@ function BW.RegisterOptions()
     -- not an offer, it is nagging.
     local legacyRow = Row("", nil)
     legacyRow:EnableMouse(false)
-    local legacyText = legacyRow:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    legacyText:SetPoint("LEFT", legacyRow, "LEFT", LEFT + 4, 0)
-    legacyText:SetJustifyH("LEFT")
 
     local legacyTake = CreateFrame("Button", nil, legacyRow, "UIPanelButtonTemplate")
     legacyTake:SetSize(90, 20)
@@ -461,13 +458,43 @@ function BW.RegisterOptions()
     legacyDrop:SetPoint("LEFT", legacyTake, "RIGHT", 4, 0)
     legacyDrop:SetText("No thanks")
 
+    -- The sentence stops at the first button, and is written to fit there with room to spare.
+    -- It used to carry the whole story ("...from before these lists belonged to a character"),
+    -- about 320 wide with only 298 before the buttons, so its tail ran on underneath them
+    -- (screenshot, 2026-11-05). The story is in the buttons' tooltips now. The right-hand anchor
+    -- is the guard for a count or a font that is wider than expected: cut short, never covered.
+    local legacyText = legacyRow:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    legacyText:SetPoint("LEFT", legacyRow, "LEFT", LEFT + 4, 0)
+    legacyText:SetPoint("RIGHT", legacyTake, "LEFT", -8, 0)
+    legacyText:SetJustifyH("LEFT")
+    legacyText:SetWordWrap(false)
+
+    local function LegacyTip(button, title, body)
+        button:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(title, 1, 1, 1)
+            GameTooltip:AddLine(body(), 0.8, 0.8, 0.8, true)
+            GameTooltip:Show()
+        end)
+        button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    end
+    LegacyTip(legacyTake, "Bring it in", function()
+        return ("Before scrap lists belonged to a character, BagWarden kept one list for the "
+            .. "whole account. This adds its %d items to this character's scrap list. Anything "
+            .. "already on it keeps its own setting."):format(BW.LegacyScrapCount())
+    end)
+    LegacyTip(legacyDrop, "No thanks", function()
+        return "Keeps this character's scrap list as it is. Either button stops the question on "
+            .. "this character; your other characters are still asked."
+    end)
+
     legacyRow.Sync = function()
         local offered = BW.LegacyScrapOffered and BW.LegacyScrapOffered()
         legacyRow:SetShown(offered and true or false)
         legacyRow:SetHeight(offered and ROW_H or 1)
         if offered then
-            legacyText:SetText(("You have an older scrap list of %d items, from before these "
-                .. "lists belonged to a character."):format(BW.LegacyScrapCount()))
+            legacyText:SetText(("You have an older scrap list of %d items.")
+                :format(BW.LegacyScrapCount()))
         end
     end
     legacyTake:SetScript("OnClick", function()
