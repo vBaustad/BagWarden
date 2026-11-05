@@ -1,6 +1,6 @@
 # BagWarden
 
-## Unreleased
+## 1.0.1
 
 - **The question about an older scrap list no longer runs underneath its own buttons** on the
   settings page. The line is short enough to fit before "Bring it in" now, and what the old list
