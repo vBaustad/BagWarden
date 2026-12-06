@@ -1,5 +1,9 @@
 # BagWarden
 
+## 1.0.2
+
+- Updated shared YippYapp library.
+
 ## 1.0.1
 
 - **The question about an older scrap list no longer runs underneath its own buttons** on the
